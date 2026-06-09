@@ -23,10 +23,15 @@ app.use('/uploads', express.static(path.resolve(__dirname, '../uploads')));
 app.use('/api', apiRoutes);
 
 // --- Serve the built React frontend (single-service / monolith deploy) ---
-// In production we serve frontend/dist from the same server, so the app and
-// the API share one domain (no CORS, no separate frontend host needed).
-const frontendDist = path.resolve(__dirname, '../../frontend/dist');
-if (fs.existsSync(frontendDist)) {
+// We serve the built frontend from the same server, so the app and the API
+// share one domain (no CORS, no separate frontend host needed). We look for
+// the build bundled into backend/public first (works when Railway's root is
+// "backend"), then fall back to the monorepo frontend/dist.
+const frontendDist = [
+  path.resolve(__dirname, '../public'),
+  path.resolve(__dirname, '../../frontend/dist'),
+].find((p) => fs.existsSync(p));
+if (frontendDist) {
   app.use(express.static(frontendDist));
   // SPA fallback: any non-API GET returns index.html so React Router works.
   app.get('*', (req, res, next) => {
