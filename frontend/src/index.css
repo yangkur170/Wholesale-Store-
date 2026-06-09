@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Apply the professional font globally + smoother rendering. */
+@layer base {
+  body {
+    @apply font-sans antialiased bg-slate-50 text-gray-900
+           dark:bg-gray-900 dark:text-gray-100;
+    font-optical-sizing: auto;
+  }
+  /* Titles use the clean neo-grotesque heading font (Inter), tighter. */
+  h1,
+  h2,
+  h3 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+/* Subtle entrance animation used by modals and toasts. */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ----- PDF export target --------------------------------------------
+   The contract document is portaled into #print-root and rendered
+   OFF-SCREEN (not display:none, so html2canvas can capture it) at a
+   fixed A4-ish width. utils/pdf.js snapshots it at 3x and downloads. */
+#print-root {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 794px; /* ~A4 width at 96dpi */
+  background: #ffffff;
+  z-index: -1;
+}
+
+/* Small reusable component classes layered on top of Tailwind. */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2
+           text-sm font-semibold transition focus:outline-none
+           focus:ring-2 focus:ring-offset-1 disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-indigo-600 text-white hover:bg-indigo-700 focus:ring-indigo-500;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-gray-700 ring-1 ring-gray-300 hover:bg-gray-50
+           dark:bg-gray-800 dark:text-gray-200 dark:ring-gray-600 dark:hover:bg-gray-700;
+  }
+  .btn-warning {
+    @apply btn bg-amber-500 text-white hover:bg-amber-600 focus:ring-amber-400;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+  }
+  .input {
+    @apply w-full rounded-lg border border-gray-300 px-3 py-2 text-sm
+           focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none
+           dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100
+           dark:placeholder-gray-500 dark:focus:ring-indigo-900;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300;
+  }
+  .card {
+    @apply rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-100
+           dark:bg-gray-800 dark:ring-gray-700;
+  }
+}

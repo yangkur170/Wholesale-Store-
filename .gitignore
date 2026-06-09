@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Env files (never commit secrets)
+.env
+**/.env
+.env.local
+**/.env.local
+
+# Backend runtime data
+backend/data/
+backend/uploads/
+
+# Build output
+frontend/dist/
+
+# Logs / misc
+*.log
+.DS_Store

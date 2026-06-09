@@ -1,0 +1,10 @@
+# Netlify deploy config for the Vite React app.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# SPA fallback: send all routes to index.html so React Router works.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

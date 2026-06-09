@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(node src/server.js)",
+      "Bash(node -e ' *)",
+      "Bash(curl -s -X POST http://localhost:5000/api/auth/login -H \"Content-Type: application/json\" -d '{\"username\":\"admin\",\"password\":\"admin123\"}')",
+      "Bash(node -e \"let d='';process.stdin.on\\('data',c=>d+=c\\);process.stdin.on\\('end',\\(\\)=>{JSON.parse\\(d\\).forEach\\(c=>console.log\\(' ',c.contract_number,'|',c.item.item_name,'|',c.term_days+'d','| \\\\$'+c.term_interest,'|',c.status\\)\\)}\\)\")",
+      "Bash(npx vite *)",
+      "Bash(curl -s -o /dev/null -w \"Frontend \\(5173\\): HTTP %{http_code}\\\\n\" http://localhost:5173/)",
+      "PowerShell($conn = Get-NetTCPConnection -LocalPort 5000 -State Listen -ErrorAction SilentlyContinue; if \\($conn\\) { Stop-Process -Id \\($conn.OwningProcess | Select-Object -First 1\\) -Force; Write-Output \"Stopped old backend on 5000\" } else { Write-Output \"Port 5000 free\" })"
+    ]
+  }
+}
