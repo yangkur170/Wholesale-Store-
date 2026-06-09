@@ -1,26 +1,19 @@
 // ============================================================
-// Login — modern two-panel design.
-//   Left  : branded gradient hero with feature highlights (desktop)
-//   Right : clean sign-in card with show/hide password
+// Login — clean centered card on a colorful gradient background.
 // ============================================================
 
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Landmark, Eye, EyeOff, FileText, BellRing, Printer, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Landmark, Eye, EyeOff, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-
-const FEATURES = [
-  { icon: FileText, title: 'Contracts & Inventory', text: 'Track every loan, item and customer in one place.' },
-  { icon: BellRing, title: 'Due-date Reminders', text: 'Never miss a payment — get alerted on time.' },
-  { icon: Printer, title: 'Printable PDF', text: 'Generate professional contracts in one click.' },
-  { icon: ShieldCheck, title: 'Secure Access', text: 'Role-based login keeps your data safe.' },
-];
+import bgPc from '../assets/login-bg-pc.png';
+import bgMobile from '../assets/login-bg-mobile.png';
 
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [username, setUsername] = useState('admin');
-  const [password, setPassword] = useState('admin123');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [showPw, setShowPw] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -40,113 +33,79 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen">
-      {/* ---------- Left brand panel (desktop only) ---------- */}
-      <div className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 p-12 text-white lg:flex">
-        {/* Decorative glow blobs */}
-        <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -right-16 h-96 w-96 rounded-full bg-fuchsia-400/20 blur-3xl" />
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-900 px-4">
+      {/* Background image — separate art for mobile (portrait) and PC (landscape) */}
+      <div
+        className="absolute inset-0 bg-cover bg-center md:hidden"
+        style={{ backgroundImage: `url(${bgMobile})` }}
+      />
+      <div
+        className="absolute inset-0 hidden bg-cover bg-center md:block"
+        style={{ backgroundImage: `url(${bgPc})` }}
+      />
+      {/* Shadow overlay so the card and text stay readable on any image */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-black/55" />
 
+      <div className="relative w-full max-w-sm">
         {/* Brand */}
-        <div className="relative flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/20 ring-1 ring-white/30">
-            <Landmark size={22} />
-          </span>
-          <span className="font-heading text-xl font-bold tracking-tight">Wholesale-Store</span>
+        <div className="mb-6 text-center">
+          <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/20 text-white ring-1 ring-white/30 backdrop-blur">
+            <Landmark size={30} />
+          </div>
+          <h1 className="font-heading text-2xl font-bold tracking-tight text-white">Wholesale-Store</h1>
+          <p className="mt-1 text-sm text-indigo-100">Sign in to your account</p>
         </div>
 
-        {/* Headline + features */}
-        <div className="relative">
-          <h1 className="font-heading text-4xl font-extrabold leading-tight tracking-tight">
-            Manage your business,<br />beautifully.
-          </h1>
-          <p className="mt-3 max-w-md text-indigo-100">
-            A clean, modern system to handle contracts, customers, payments and
-            reports — all in one dashboard.
-          </p>
-
-          <ul className="mt-8 space-y-4">
-            {FEATURES.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/20">
-                  <Icon size={18} />
-                </span>
-                <div>
-                  <div className="font-semibold">{title}</div>
-                  <div className="text-sm text-indigo-100">{text}</div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="relative text-sm text-indigo-200">
-          © {new Date().getFullYear()} Wholesale-Store. All rights reserved.
-        </div>
-      </div>
-
-      {/* ---------- Right sign-in panel ---------- */}
-      <div className="flex w-full items-center justify-center bg-slate-50 px-6 py-10 dark:bg-gray-900 lg:w-1/2">
-        <div className="w-full max-w-sm">
-          {/* Logo (mobile + as header) */}
-          <div className="mb-8 text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-600/30">
-              <Landmark size={28} />
+        {/* Card */}
+        <form onSubmit={handleSubmit} className="card space-y-5 shadow-xl">
+          {error && (
+            <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-900/30 dark:text-red-300">
+              {error}
             </div>
-            <h2 className="font-heading text-2xl font-bold tracking-tight text-gray-800 dark:text-gray-100">
-              Welcome back
-            </h2>
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-              Sign in to your Wholesale-Store account
-            </p>
+          )}
+
+          <div>
+            <label className="label">Username</label>
+            <input
+              className="input"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="Enter your username"
+              autoComplete="off"
+              autoFocus
+            />
           </div>
 
-          <form onSubmit={handleSubmit} className="card space-y-5">
-            {error && (
-              <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-900/30 dark:text-red-300">
-                {error}
-              </div>
-            )}
-
-            <div>
-              <label className="label">Username</label>
+          <div>
+            <label className="label">Password</label>
+            <div className="relative">
               <input
-                className="input"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                autoFocus
+                type={showPw ? 'text' : 'password'}
+                className="input pr-10"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                autoComplete="new-password"
               />
+              <button
+                type="button"
+                onClick={() => setShowPw((v) => !v)}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                tabIndex={-1}
+              >
+                {showPw ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
             </div>
+          </div>
 
-            <div>
-              <label className="label">Password</label>
-              <div className="relative">
-                <input
-                  type={showPw ? 'text' : 'password'}
-                  className="input pr-10"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPw((v) => !v)}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
-                  tabIndex={-1}
-                >
-                  {showPw ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
-              </div>
-            </div>
+          <button type="submit" className="btn-primary w-full !py-2.5" disabled={loading}>
+            {loading ? 'Signing in…' : <>Sign In <ArrowRight size={16} /></>}
+          </button>
+        </form>
 
-            <button type="submit" className="btn-primary w-full !py-2.5" disabled={loading}>
-              {loading ? 'Signing in…' : <>Sign In <ArrowRight size={16} /></>}
-            </button>
-
-            <p className="text-center text-xs text-gray-400">
-              Default login — admin / admin123
-            </p>
-          </form>
-        </div>
+        <p className="mt-6 text-center text-xs text-indigo-100">
+          © {new Date().getFullYear()} Wholesale-Store
+        </p>
       </div>
     </div>
   );

@@ -40,16 +40,12 @@ git push -u origin main
 4. **Add a Volume (for image uploads to persist):**
    - Service → **Settings → Volumes → New Volume**
    - Mount path: `/app/backend/uploads`  (so uploaded photos survive restarts)
-5. **Set environment variables** on the backend service (Variables tab):
+5. **Set environment variables** on the backend service (Variables → Raw Editor):
 
    ```
    NODE_ENV=production
    DB_DIALECT=mysql
-   MYSQL_HOST=${{MySQL.MYSQLHOST}}
-   MYSQL_PORT=${{MySQL.MYSQLPORT}}
-   MYSQL_DB=${{MySQL.MYSQLDATABASE}}
-   MYSQL_USER=${{MySQL.MYSQLUSER}}
-   MYSQL_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+   MYSQL_URL=${{MySQL.MYSQL_URL}}
    JWT_SECRET=<paste a long random string>
    ADMIN_USERNAME=admin
    ADMIN_PASSWORD=<choose a strong password>
