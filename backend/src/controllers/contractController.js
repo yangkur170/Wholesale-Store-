@@ -28,15 +28,21 @@ const {
 const FORFEIT_GRACE_DAYS = 15;
 
 // Build the next contract number like "PWN-2026-0007".
+// Uses the HIGHEST existing number + 1 (not the count) so deleting a
+// contract never causes a duplicate number.
 async function generateContractNumber() {
   const year = new Date().getFullYear();
-  const count = await PawnContract.count({
-    where: {
-      contract_number: { [Op.like]: `PWN-${year}-%` },
-    },
+  const prefix = `PWN-${year}-`;
+  const last = await PawnContract.findOne({
+    where: { contract_number: { [Op.like]: `${prefix}%` } },
+    order: [['contract_number', 'DESC']],
   });
-  const seq = String(count + 1).padStart(4, '0');
-  return `PWN-${year}-${seq}`;
+  let next = 1;
+  if (last) {
+    const n = parseInt(last.contract_number.slice(prefix.length), 10);
+    if (!Number.isNaN(n)) next = n + 1;
+  }
+  return `${prefix}${String(next).padStart(4, '0')}`;
 }
 
 // Attach computed financial fields to a contract for the frontend.
@@ -111,7 +117,13 @@ async function createContract(req, res) {
           error: 'customer.first_name, last_name and phone are required (or pass customer_id).',
         });
       }
-      customerRecord = await Customer.create(customer, { transaction: t });
+      // Blank optional fields -> null so empty National IDs don't collide
+      // with each other on the unique constraint.
+      const cleanCustomer = { ...customer };
+      ['national_id', 'national_id_photo_url', 'address', 'photo_url'].forEach((f) => {
+        if (!cleanCustomer[f]) cleanCustomer[f] = null;
+      });
+      customerRecord = await Customer.create(cleanCustomer, { transaction: t });
     }
 
     // --- Create the collateral item ---
@@ -157,6 +169,20 @@ async function createContract(req, res) {
     return res.status(201).json(withComputed(full));
   } catch (err) {
     await t.rollback();
+    if (err.name === 'SequelizeUniqueConstraintError') {
+      const field = err.errors?.[0]?.path;
+      return res.status(400).json({
+        error:
+          field === 'national_id'
+            ? 'That National ID already belongs to another customer.'
+            : `Duplicate value for "${field || 'a unique field'}".`,
+      });
+    }
+    if (err.name === 'SequelizeValidationError') {
+      return res
+        .status(400)
+        .json({ error: err.errors?.map((e) => e.message).join(', ') || 'Validation error.' });
+    }
     return res.status(500).json({ error: err.message });
   }
 }

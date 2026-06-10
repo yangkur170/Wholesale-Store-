@@ -48,6 +48,13 @@ app.use((req, res) => {
 // --- Central error handler ---
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
+  // Friendly messages for common upload errors (multer).
+  if (err && err.code === 'LIMIT_FILE_SIZE') {
+    return res.status(400).json({ error: 'Image is too large (max 10 MB).' });
+  }
+  if (err && err.message === 'Only image files are allowed.') {
+    return res.status(400).json({ error: err.message });
+  }
   console.error(err);
   res.status(500).json({ error: 'Internal server error.' });
 });
