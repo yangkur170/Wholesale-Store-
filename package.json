@@ -5,7 +5,8 @@
   "description": "Wholesale-Store — single-service deploy (backend serves the built frontend)",
   "scripts": {
     "build": "cd frontend && npm install --include=dev && npm run build && cd ../backend && npm install --omit=dev",
-    "start": "cd backend && npm start"
+    "start": "cd backend && npm start",
+    "bundle": "node scripts/bundle-frontend.js"
   },
   "engines": {
     "node": ">=18"
