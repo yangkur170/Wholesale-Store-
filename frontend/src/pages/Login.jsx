@@ -1,13 +1,24 @@
 // ============================================================
-// Login — clean centered card on a colorful gradient background.
+// Login — pure-CSS mesh-gradient background (no images → instant load).
+// Centered glass card with show/hide password.
 // ============================================================
 
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Landmark, Eye, EyeOff, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import bgPc from '../assets/login-bg-pc.jpg';
-import bgMobile from '../assets/login-bg-mobile.jpg';
+
+// Layered radial gradients = modern "mesh gradient" (no image needed).
+const meshBg = {
+  backgroundColor: '#4f46e5',
+  backgroundImage: [
+    'radial-gradient(at 18% 22%, rgba(129,140,248,0.85) 0px, transparent 55%)',
+    'radial-gradient(at 82% 12%, rgba(192,132,252,0.80) 0px, transparent 50%)',
+    'radial-gradient(at 10% 85%, rgba(124,58,237,0.75) 0px, transparent 50%)',
+    'radial-gradient(at 92% 88%, rgba(236,72,153,0.55) 0px, transparent 50%)',
+    'radial-gradient(at 50% 50%, rgba(99,102,241,0.45) 0px, transparent 60%)',
+  ].join(','),
+};
 
 export default function Login() {
   const { login } = useAuth();
@@ -33,31 +44,31 @@ export default function Login() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-900 px-4">
-      {/* Background image — separate art for mobile (portrait) and PC (landscape) */}
-      <div
-        className="absolute inset-0 bg-cover bg-center md:hidden"
-        style={{ backgroundImage: `url(${bgMobile})` }}
-      />
-      <div
-        className="absolute inset-0 hidden bg-cover bg-center md:block"
-        style={{ backgroundImage: `url(${bgPc})` }}
-      />
-      {/* Shadow overlay so the card and text stay readable on any image */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-black/55" />
+    <div
+      className="relative flex min-h-screen items-center justify-center overflow-hidden px-4"
+      style={meshBg}
+    >
+      {/* Soft floating glows for extra depth */}
+      <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-white/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-28 -right-20 h-96 w-96 rounded-full bg-fuchsia-300/20 blur-3xl" />
 
       <div className="relative w-full max-w-sm">
         {/* Brand */}
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/20 text-white ring-1 ring-white/30 backdrop-blur">
+          <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/20 text-white shadow-lg ring-1 ring-white/30 backdrop-blur">
             <Landmark size={30} />
           </div>
-          <h1 className="font-heading text-2xl font-bold tracking-tight text-white">Wholesale-Store</h1>
+          <h1 className="font-heading text-3xl font-extrabold tracking-tight text-white drop-shadow-sm">
+            Wholesale-Store
+          </h1>
           <p className="mt-1 text-sm text-indigo-100">Sign in to your account</p>
         </div>
 
         {/* Card */}
-        <form onSubmit={handleSubmit} className="card space-y-5 shadow-xl">
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-5 rounded-2xl bg-white/95 p-6 shadow-2xl ring-1 ring-white/40 backdrop-blur-md dark:bg-gray-800/95 dark:ring-gray-700"
+        >
           {error && (
             <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-900/30 dark:text-red-300">
               {error}

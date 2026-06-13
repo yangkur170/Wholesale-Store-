@@ -15,7 +15,12 @@
       "Bash(rm -f data scripts)",
       "Bash(cp -r /tmp/uipro2/src/ui-ux-pro-max/data ./data)",
       "Bash(cp -r /tmp/uipro2/src/ui-ux-pro-max/scripts ./scripts)",
-      "Bash(cd \"c:/Web-Based System\" && rm -f frontend/src/assets/login-bg-pc.png frontend/src/assets/login-bg-mobile.png && echo \"Removed old PNGs\" && ls -la frontend/src/assets/)"
+      "Bash(cd \"c:/Web-Based System\" && rm -f frontend/src/assets/login-bg-pc.png frontend/src/assets/login-bg-mobile.png && echo \"Removed old PNGs\" && ls -la frontend/src/assets/)",
+      "Bash(rm -f frontend/src/assets/login-bg-pc.jpg frontend/src/assets/login-bg-mobile.jpg)",
+      "Bash(rmdir frontend/src/assets)",
+      "Bash(git add *)",
+      "Bash(git commit -m 'Replace login background images with pure-CSS mesh gradient \\(zero image load\\) *)",
+      "Bash(timeout 100 git push)"
     ],
     "additionalDirectories": [
       "\\tmp",
