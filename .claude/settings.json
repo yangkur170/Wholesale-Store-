@@ -8,7 +8,18 @@
       "Bash(node -e \"let d='';process.stdin.on\\('data',c=>d+=c\\);process.stdin.on\\('end',\\(\\)=>{JSON.parse\\(d\\).forEach\\(c=>console.log\\(' ',c.contract_number,'|',c.item.item_name,'|',c.term_days+'d','| \\\\$'+c.term_interest,'|',c.status\\)\\)}\\)\")",
       "Bash(npx vite *)",
       "Bash(curl -s -o /dev/null -w \"Frontend \\(5173\\): HTTP %{http_code}\\\\n\" http://localhost:5173/)",
-      "PowerShell($conn = Get-NetTCPConnection -LocalPort 5000 -State Listen -ErrorAction SilentlyContinue; if \\($conn\\) { Stop-Process -Id \\($conn.OwningProcess | Select-Object -First 1\\) -Force; Write-Output \"Stopped old backend on 5000\" } else { Write-Output \"Port 5000 free\" })"
+      "PowerShell($conn = Get-NetTCPConnection -LocalPort 5000 -State Listen -ErrorAction SilentlyContinue; if \\($conn\\) { Stop-Process -Id \\($conn.OwningProcess | Select-Object -First 1\\) -Force; Write-Output \"Stopped old backend on 5000\" } else { Write-Output \"Port 5000 free\" })",
+      "Read(//tmp/uipro-skill/.claude/**)",
+      "Read(//tmp/uipro-skill/**)",
+      "Bash(rm -rf /tmp/uipro-skill && echo \"cleaned\"; echo \"Installed tree:\"; find ~/.claude/skills/ui-ux-pro-max -maxdepth 2 -type d)",
+      "Bash(rm -f data scripts)",
+      "Bash(cp -r /tmp/uipro2/src/ui-ux-pro-max/data ./data)",
+      "Bash(cp -r /tmp/uipro2/src/ui-ux-pro-max/scripts ./scripts)",
+      "Bash(cd \"c:/Web-Based System\" && rm -f frontend/src/assets/login-bg-pc.png frontend/src/assets/login-bg-mobile.png && echo \"Removed old PNGs\" && ls -la frontend/src/assets/)"
+    ],
+    "additionalDirectories": [
+      "\\tmp",
+      "c:\\Web-Based System\\frontend\\src\\assets"
     ]
   }
 }

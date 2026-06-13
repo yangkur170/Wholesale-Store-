@@ -6,8 +6,8 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Landmark, Eye, EyeOff, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import bgPc from '../assets/login-bg-pc.png';
-import bgMobile from '../assets/login-bg-mobile.png';
+import bgPc from '../assets/login-bg-pc.jpg';
+import bgMobile from '../assets/login-bg-mobile.jpg';
 
 export default function Login() {
   const { login } = useAuth();

@@ -5,10 +5,14 @@
 // html2canvas uses the page's already-loaded fonts.
 // ============================================================
 
-import html2canvas from 'html2canvas';
-import jsPDF from 'jspdf';
-
 export async function exportElementToPdf(el, filename) {
+  // Lazy-load the heavy PDF libraries only when a PDF is actually generated,
+  // so they don't bloat the initial page load (faster first open).
+  const [{ default: html2canvas }, { default: jsPDF }] = await Promise.all([
+    import('html2canvas'),
+    import('jspdf'),
+  ]);
+
   // Make sure fonts are ready so Khmer/Inter render before capture.
   if (document.fonts && document.fonts.ready) {
     await document.fonts.ready;
